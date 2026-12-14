@@ -7,9 +7,11 @@
 <link rel="icon" href="./mark.svg">
 <link rel="preload" href="./fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="./fonts/notosansmyanmar.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="icons.js" defer></script>
-<script src="app.js" defer></script>
+<script src="reading.js?v=2" defer></script>
+<script src="reference.js?v=2" defer></script>
+<script src="app.js?v=2" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap topinner">
@@ -44,15 +46,16 @@
             <button id="expand" title="Expand script" aria-label="Expand script"><i data-icon="maximize-2"></i></button>
           </div>
         </div>
-        <textarea autocomplete="off" spellcheck="false" aria-label="Script" id="script" maxlength="120000"></textarea>
+        <textarea autocomplete="off" spellcheck="true" aria-label="Script" id="script" maxlength="120000"></textarea>
         <div class="meta">
           <div class="dropdown">
             <button id="addpause" class="outline small"><i data-icon="circle-pause"></i><span data-en="Add pause" data-my="ခဏနားရန်"></span><i data-icon="chevron-down"></i></button>
             <div class="menu up" id="pauses" hidden></div>
           </div>
+          <button id="pronounce" class="outline small"><span data-en="Pronunciation" data-my="အသံထွက်"></span><span id="reviewCount" hidden></span></button>
           <div class="stats"><span id="chars"></span><span class="dot"></span><i data-icon="clock"></i><span id="estimate"></span></div>
         </div>
-        <div class="action"><button class="primary" id="generate">
+        <div class="action"><button id="testVoice" class="outline"><i data-icon="play"></i><span data-en="Test voice" data-my="စမ်းနားထောင်ရန်"></span></button><button class="primary" id="generate">
           <i data-icon="audio-lines"></i><span data-en="Generate speech" data-my="အသံဖန်တီးမယ်"></span><kbd id="shortcut">Ctrl ↵</kbd></button>
           <div id="progress" hidden><div id="progressbar"></div><span id="progressText" aria-live="polite"></span><button id="cancel"><i data-icon="x"></i><span data-en="Cancel" data-my="ရပ်ရန်"></span></button></div>
         </div>

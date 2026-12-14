@@ -71,8 +71,8 @@ modal.onclick=e=>{if(e.target===modal){
 }}
 function help(){
   showModal(tr('Using Voxa','Voxa အသုံးပြုနည်း'),tr(
-    '<p><b>Write or import a script.</b> Choose its language. Mark sentence endings and add pauses to shape the rhythm. For Burmese, use Unicode and spell foreign words phonetically. Latin letters are read individually.</p><p><b>Use your own voice.</b> Choose Clone voice and record or upload a clear sample. Your voice, text and output stay in this browser. Speech is generated on this device. Similarity and pronunciation can vary.</p><p><b>Listen and export.</b> Natural keeps the model’s delivery. Calm and Lively adjust pitch, tempo and pauses. Try a few lines first. Keep this tab open during generation. Use Wi-Fi for your first voice download (about 200 MB for Burmese). On phones, start with shorter passages. The player keeps the last completed audio until you generate a new one.</p><p><b>Save your work.</b> Download the MP3 or WAV to keep a permanent copy. Clearing browser data removes your voices and history.</p>',
-    '<p><b>စာရိုက်ပါ သို့မဟုတ် စာဖိုင်ထည့်ပါ။</b> ဖတ်မယ့် ဘာသာစကားကို ရွေးပါ။ မြန်မာစာအတွက် ယူနီကုဒ်ကို သုံးပြီး ပုဒ်ဖြတ်ပုဒ်ရပ်နဲ့ ခဏနားချိန် ထည့်ပေးပါ။ အင်္ဂလိပ်စာကို တစ်လုံးချင်း စာလုံးပေါင်းဖတ်တာကြောင့် နာမည်တွေကို မြန်မာလို အသံထွက်ရေးပါ။</p><p><b>ကိုယ့်အသံထည့်ရန်</b> ကိုနှိပ်ပြီး ကြည်လင်တဲ့ အသံနမူနာကို သွင်းပါ။ အသံနမူနာနဲ့ စာသားကို ဒီဘရောက်ဇာထဲမှာပဲ သုံးပါတယ်။ ပြင်ပကို မပို့ပါဘူး။ အသံတူညီမှုနဲ့ အသံထွက်က အနည်းငယ် ကွာနိုင်ပါတယ်။</p><p><b>အရင်စမ်းနားထောင်ပါ။</b> ပြောဟန်အလိုက် အသံ၊ အမြန်နှုန်းနဲ့ နားချိန် ပြောင်းပါတယ်။ မြန်မာအသံအတွက် ပထမဆုံး ဒေါင်းလုဒ် ၂၀၀ MB ခန့်ရှိလို့ Wi-Fi သုံးပါ။ အသံထုတ်နေစဉ် ဒီစာမျက်နှာကို ဖွင့်ထားပါ။ အသံသစ်မထုတ်ရသေးခင် အရင်ဖိုင်ကိုပဲ ဖွင့်ပေးပါတယ်။</p><p><b>သိမ်းဆည်းပါ။</b> MP3 သို့မဟုတ် WAV ကို ဒေါင်းလုဒ်လုပ်ထားပါ။ ဘရောက်ဇာဒေတာ ရှင်းလိုက်ရင် အသံနမူနာနဲ့ မှတ်တမ်းတွေ ပျက်သွားပါမယ်။</p>'
+    '<p><b>Write or import a script.</b> Choose its language. Mark sentence endings and add pauses to shape the rhythm. For Burmese, use Unicode and spell foreign words phonetically. Open Pronunciation to check the spoken text and teach Voxa names. Unknown English words are spelled out until you give them a reading.</p><p><b>Use your own voice.</b> Choose Clone voice and record or upload a clear sample. Your voice, text and output stay in this browser. Speech is generated on this device. Similarity and pronunciation can vary.</p><p><b>Listen and export.</b> Natural keeps the model’s delivery. Calm and Lively adjust tempo and pauses. Test voice compares the first line or selected text with your recording. Try a few lines first. Keep this tab open during generation. Use Wi-Fi for your first voice download (about 200 MB for Burmese). On phones, start with shorter passages. The player keeps the last completed audio until you generate a new one.</p><p><b>Save your work.</b> Download the MP3 or WAV to keep a permanent copy. Clearing browser data removes your voices and history.</p>',
+    '<p><b>စာရိုက်ပါ သို့မဟုတ် စာဖိုင်ထည့်ပါ။</b> ဖတ်မယ့် ဘာသာစကားကို ရွေးပါ။ မြန်မာစာအတွက် ယူနီကုဒ်ကို သုံးပြီး ပုဒ်ဖြတ်ပုဒ်ရပ်နဲ့ ခဏနားချိန် ထည့်ပေးပါ။ အသံထွက်ကို နှိပ်ပြီး ဖတ်မယ့်စာကို စစ်ပါ။ စာလုံးပေါင်းဖတ်နေတဲ့ နာမည်တွေကို မြန်မာလို အသံထွက် သတ်မှတ်နိုင်ပါတယ်။</p><p><b>ကိုယ့်အသံထည့်ရန်</b> ကိုနှိပ်ပြီး ကြည်လင်တဲ့ အသံနမူနာကို သွင်းပါ။ အသံနမူနာနဲ့ စာသားကို ဒီဘရောက်ဇာထဲမှာပဲ သုံးပါတယ်။ ပြင်ပကို မပို့ပါဘူး။ အသံတူညီမှုနဲ့ အသံထွက်က အနည်းငယ် ကွာနိုင်ပါတယ်။</p><p><b>အရင်စမ်းနားထောင်ပါ။</b> စာတစ်ကြောင်းကို ရွေးပြီး စမ်းနားထောင်ရန် နှိပ်ပါ။ ပြောဟန်အလိုက် အမြန်နှုန်းနဲ့ နားချိန် ပြောင်းပါတယ်။ မြန်မာအသံအတွက် ပထမဆုံး ဒေါင်းလုဒ် ၂၀၀ MB ခန့်ရှိလို့ Wi-Fi သုံးပါ။ အသံထုတ်နေစဉ် ဒီစာမျက်နှာကို ဖွင့်ထားပါ။ အသံသစ်မထုတ်ရသေးခင် အရင်ဖိုင်ကိုပဲ ဖွင့်ပေးပါတယ်။</p><p><b>သိမ်းဆည်းပါ။</b> MP3 သို့မဟုတ် WAV ကို ဒေါင်းလုဒ်လုပ်ထားပါ။ ဘရောက်ဇာဒေတာ ရှင်းလိုက်ရင် အသံနမူနာနဲ့ မှတ်တမ်းတွေ ပျက်သွားပါမယ်။</p>'
   ))
 }
 click('help',help)
@@ -174,7 +174,7 @@ document.addEventListener('keydown',e=>{
    if($('.menu:not([hidden])'))closeMenus()
    else expanded(false)
  }
- if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&!el('studio').hidden){e.preventDefault();el('generate').click()}
+ if(!modal.open&&(e.metaKey||e.ctrlKey)&&e.key==='Enter'&&!el('studio').hidden){e.preventDefault();el('generate').click()}
 })
 const langLabel=code=>{
  const [name,native,flag]=languages[code]
@@ -210,6 +210,8 @@ function renderControls(){
    renderControls()
  })
  const mine=selectedVoice()
+ el('listen').title=mine?tr('Original recording','မူရင်းအသံ'):tr('Voice sample','နမူနာအသံ')
+ el('listen').setAttribute('aria-label',el('listen').title)
  if(!mine)options.id=''
  el('voice').innerHTML=voiceLabel(mine?.name||config.voices[lang],!!mine)+icon('chevron-down')
  menu('voice','voicesMenu',[['',voiceLabel(config.voices[lang])],...voices.map(v=>[v.id,voiceLabel(v.name,true)]),['add',icon('plus')+tr('Clone voice','ကိုယ့်အသံထည့်ရန်')]],options.id,id=>{
@@ -241,20 +243,29 @@ for(const k of ['speed','pitch']){
 }
 $$('[data-style]').forEach(x=>x.onclick=()=>{options.style=x.dataset.style;renderControls()})
 click('reset',()=>{Object.assign(options,{style:'natural',pitch:0,speed:1});renderControls();toast(tr('Voice settings reset','ပြောဟန် မူလအတိုင်း ပြန်ထားပြီးပါပြီ'))})
+let reviewTimer
 function changed(){
  const text=script.value
  const pauses=/\[pause (0\.5|1|1\.5|2|3|5)s\]/gi
  let extra=0
  const clean=text.replace(pauses,(_,n)=>{extra+=Number(n);return ''}).trim()
  const unit={my:13,zh:4.1}[options.lang]||15
- const seconds=(clean.length/unit)/options.speed/({natural:1,calm:.9,lively:1.065}[options.style])+extra
- el('estimate').textContent='~'+time(seconds)
+ const estimate=length=>{el('estimate').textContent='~'+time((length/unit)/options.speed/({natural:1,calm:.9,lively:1.065}[options.style])+extra)}
+ estimate(clean.length)
+ clearTimeout(reviewTimer)
+ reviewTimer=setTimeout(()=>{
+   const {unknown,spoken}=reading(text)
+   el('reviewCount').hidden=!unknown.length
+   el('reviewCount').textContent=unknown.length
+   el('pronounce').title=unknown.length?tr('Check words that will be spelled out','စာလုံးပေါင်းဖတ်မယ့် စကားလုံးတွေကို စစ်ရန်'):''
+   estimate(spoken.replace(pauses,'').trim().length)
+ },250)
  el('chars').textContent=text.length.toLocaleString('en-US')+tr(' characters',' လုံး')
- el('generate').disabled=!clean||!!generating
+ el('generate').disabled=el('testVoice').disabled=!clean||!!generating
  script.lang=options.lang==='en'?'en-US':options.lang
  save('draft',{...options,text})
  if(current){
-   const stale=['lang','id','speed','pitch','style','text'].some(k=>current[k]!== (k==='text'?text:options[k]))
+   const stale=!current.key||(current.readingVersion??0)!==read('soundsVersion-'+options.lang,0)||['lang','id','speed','pitch','style','text'].some(k=>current[k]!== (k==='text'?text:options[k]))
    el('trackname').hidden=!stale
    el('trackname').textContent=stale?(current.key?tr('Playing the last generated version.','နောက်ဆုံးထုတ်ထားသော အသံဖိုင် ဖြစ်ပါတယ်။'):tr('Sample audio • Generate speech to hear your changes.','နမူနာအသံ ဖြစ်ပါတယ်။ ပြောင်းလဲထားတာတွေ နားထောင်ဖို့ အသံဖန်တီးပါ။')):''
  }
@@ -332,12 +343,8 @@ async function pcmBytes(blob){
  src.buffer=audio;src.connect(off.destination);src.start(0)
  const data=(await off.startRendering()).getChannelData(0)
  const bytes=new Int16Array(data.length)
- let voiced=0
- for(let i=0;i<data.length;i++){
-   bytes[i]=Math.max(-1,Math.min(1,data[i]))*32767
-   if(Math.abs(data[i])>.005)voiced++
- }
- if(voiced<12000)throw Error(tr('Recording too quiet. Try again closer to the mic.','အသံတိုးလွန်းပါတယ်။ မိုက်နားကပ်ပြီး ပြန်သွင်းပါ။'))
+ for(let i=0;i<data.length;i++)bytes[i]=Math.max(-1,Math.min(1,data[i]))*32767
+ ReferenceVoice.prepare(bytes)
  return bytes
 }
 function clone(){
@@ -348,7 +355,7 @@ function clone(){
    stream?.getTracks().forEach(t=>t.stop())
  }
  showModal(tr('Clone voice','ကိုယ့်အသံထည့်ရန်'),
-  '<p>'+tr('Record 10–20 seconds of clear speech in a quiet room, or upload an audio file. Only the first 20 seconds are used.','တိတ်ဆိတ်တဲ့ နေရာမှာ ၁၀ မှ ၂၀ စက္ကန့်ခန့် အသံသွင်းပါ သို့မဟုတ် အသံဖိုင်တင်ပါ။ အစ စက္ကန့် ၂၀ ကိုသာ သုံးပါမယ်။')+'</p>'+
+  '<p>'+tr('Speak naturally for 10–20 seconds in a quiet room. Vary your tone and include a question. Avoid music, filters and other voices. Only the first 20 seconds are used.','တိတ်ဆိတ်တဲ့နေရာမှာ ပုံမှန်လေသံနဲ့ မေးခွန်းတစ်ခုပါ ထည့်ပြောပြီး ၁၀ မှ ၂၀ စက္ကန့် အသံသွင်းပါ။ သီချင်းနဲ့ တခြားပြောသံတွေ မပါပါစေနဲ့။ အစ စက္ကန့် ၂၀ ကိုသာ သုံးပါမယ်။')+'</p>'+
   '<label>'+tr('Voice name','အသံအမည်')+'<input id="voicename" class="field" maxlength="36" placeholder="'+tr('My voice','ကျွန်ုပ်အသံ')+'"></label>'+
   '<details id="prompt"><summary>'+tr('Need something to read?','အသံသွင်းရန် နမူနာစာသား')+'</summary><p>'+esc(examples[options.lang])+'</p></details>'+
   '<div class="split"><button class="outline" id="record">'+icon('mic')+tr('Record','အသံသွင်းရန်')+'</button><button id="upload" class="outline">'+icon('upload')+tr('Upload audio','အသံဖိုင်တင်ရန်')+'</button></div>'+
@@ -377,7 +384,7 @@ function clone(){
    warning('')
    preview.pause()
    try{
-     stream=await navigator.mediaDevices.getUserMedia({audio:true})
+     stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,autoGainControl:false,echoCancellation:false,noiseSuppression:false}})
      if(disposed){done();return}
      const chunks=[]
      recorder=new MediaRecorder(stream)
@@ -595,7 +602,7 @@ function historyPage(){
 }
 function setBusy(item){
  generating=item
- el('generate').hidden=!!item
+ el('generate').hidden=el('testVoice').hidden=!!item
  el('progress').hidden=!item
  el('cancel').disabled=!item?.key
 
@@ -606,31 +613,43 @@ function progress(label,fraction=0){
  el('progressbar').style.width=fraction*100+'%'
  el('progressText').textContent=label
 }
-click('generate',async()=>{
+click('generate',()=>renderSpeech(false))
+click('testVoice',()=>renderSpeech(true))
+async function renderSpeech(test){
  if(generating||!script.value.trim())return
  const voice=selectedVoice()
- const item={...options,text:script.value,name:voice?.name||config.voices[options.lang],created:Date.now()}
- if(item.lang==='my'&&!/[က-ဪ၀-၉0-9]/.test(item.text.replace(/\[pause .*?\]/g,'')))return toast(tr('Enter Burmese text or select another language.','မြန်မာစာထည့်ပါ သို့မဟုတ် ဘာသာစကားပြောင်းပါ။'))
+ const selection=script.value.slice(script.selectionStart,script.selectionEnd).trim()
+ const item={...options,text:test&&selection?selection:script.value,name:voice?.name||config.voices[options.lang],created:Date.now(),readingVersion:read('soundsVersion-'+options.lang,0)}
+ let spoken=reading(item.text).spoken
+ if(test){
+   const first=spoken.replace(/\[pause .*?\]/gi,' ').trim().match(/^[^။!?。！？\n]*?(?:[။!?。！？\n]|\.(?=\s|$)|$)/u)?.[0]||''
+   const limit=item.lang==='my'?90:130
+   spoken=first.length<=limit?first:first.slice(0,limit).replace(/\s+\S*$/u,'')
+ }
+ if(item.lang==='my'&&!/[က-ဪဿ၌-၏]/.test(spoken))return toast(tr('Enter Burmese text or select another language.','မြန်မာစာထည့်ပါ သို့မဟုတ် ဘာသာစကားပြောင်းပါ။'))
  if(item.lang!=='my'&&/[က-အ]/.test(item.text)&&!/[A-Za-z\u3400-\u9fff]/.test(item.text.replace(/\[pause .*?\]/g,'')))return toast(tr('Select Burmese for this script.','မြန်မာဘာသာစကား ရွေးပါ။'))
 
  track.pause()
  stopSample()
  expanded(false)
- const exactDemo=['text','lang','speed','pitch','style','id'].every(k=>item[k]===config.demo[k])
  item.key=crypto.randomUUID()
  setBusy(item)
  progress(tr('Preparing…','ပြင်ဆင်နေပါသည်…'))
  try{
-   let files
-   if(exactDemo){
-     const [mp3,wav]=await Promise.all(['mp3','wav'].map(async f=>{
-       const response=await fetch(url(config.demo,f))
-       if(!response.ok)throw Error('Cannot load demo audio.')
-       return response.blob()
-     }))
-     files={mp3,wav,duration:config.demo.duration,peaks:config.demo.peaks}
-   }else files=await synthesize(item,voice)
+   const files=await synthesize({...item,text:spoken},voice)
    if(generating!==item)return
+   if(test){
+     setBusy(null)
+     const result=URL.createObjectURL(files.wav)
+     const original=voice&&URL.createObjectURL(voice.sample)
+     showModal(tr('Test voice','စမ်းနားထောင်ရန်'),
+       '<p class="spoken">'+esc(spoken)+'</p><b>'+tr('Generated speech','ဖန်တီးထားတဲ့အသံ')+' · '+esc(item.name)+'</b><audio controls src="'+result+'"></audio>'+
+       (original?'<b>'+tr('Original recording','မူရင်းအသံ')+'</b><audio controls src="'+original+'"></audio>':''),
+       ()=>{URL.revokeObjectURL(result);if(original)URL.revokeObjectURL(original)})
+     const clips=$$('#content audio')
+     clips.forEach(a=>a.onplay=()=>clips.forEach(b=>{if(b!==a)b.pause()}))
+     return
+   }
    el('cancel').disabled=true
    progress(tr('Saving…','သိမ်းနေသည်…'),1)
    let archived=false
@@ -653,7 +672,7 @@ click('generate',async()=>{
  }finally{
    if(!generating)releaseWakeLock()
  }
-})
+}
 let stopWorker,wakeLock
 async function keepAwake(){
  if(generating&&!document.hidden&&!wakeLock){
@@ -670,7 +689,7 @@ document.addEventListener('visibilitychange',keepAwake)
 function synthesize(item,voice){
  keepAwake()
  return new Promise((resolve,reject)=>{
-   const w=new Worker('./worker.js')
+   const w=new Worker('./worker.js?v=2')
    let prev=0
    const end=()=>{w.terminate();stopWorker=null}
    stopWorker=()=>{end();reject(Error('Canceled'))}
@@ -717,3 +736,58 @@ async function boot(){
  }
 }
 boot().catch(e=>{console.error(e);toast(tr('Studio unavailable. Please refresh.','စတူဒီယို ဖွင့်မရပါ။ ပြန်ဖွင့်ပေးပါ။'))})
+
+function reading(text){
+ return Reading.read(text,options.lang,read('sounds-'+options.lang,[]))
+}
+click('pronounce',()=>{
+ const lang=options.lang
+ const key='sounds-'+lang
+ let rules=read(key,[])
+ showModal(tr('Pronunciation','အသံထွက်'),
+   '<p>'+tr('Check what Voxa will read. Save a pronunciation for this language on this device. Your script stays unchanged.','ဖတ်မယ့်စာကို စစ်ပါ။ မူရင်းစာသား မပြောင်းဘဲ ဒီဘာသာစကားအတွက် အသံထွက်ကို ဒီစက်ထဲမှာ သိမ်းပေးပါမယ်။')+'</p>'+
+   '<p id="spoken" class="spoken" lang="'+esc(lang)+'"></p><div id="unknown"></div>'+
+   '<form id="ruleForm"><label>'+tr('Written word or phrase','မူရင်းစာလုံး သို့မဟုတ် စကားစု')+'<input class="field" id="word" required maxlength="80" placeholder="John"></label>'+
+   '<label>'+tr('Read as','ဖတ်စေချင်တဲ့ အသံထွက်')+'<input class="field" id="sound" required maxlength="150" placeholder="'+(lang==='my'?'ဂျွန်':'Jon')+'"></label>'+
+   '<button class="primary">'+tr('Save pronunciation','အသံထွက် သိမ်းရန်')+'</button></form><div id="rules"></div>')
+ function refresh(){
+   const {spoken,unknown}=reading(script.value)
+   el('spoken').textContent=spoken
+   el('spoken').hidden=!spoken
+   el('unknown').hidden=!unknown.length
+   el('unknown').innerHTML='<p>'+tr('Spelled out · Tap a word to change it','စာလုံးပေါင်းဖတ်မည့် စကားလုံးများကို နှိပ်ပြီး ပြင်နိုင်ပါတယ်။')+'</p>'
+   for(const word of unknown.slice(0,30)){
+     const button=document.createElement('button')
+     button.className='small outline'
+     button.textContent=word
+     button.onclick=()=>{el('word').value=word;el('sound').focus()}
+     el('unknown').append(button)
+   }
+   el('rules').replaceChildren()
+   rules.forEach(([word,sound],index)=>{
+     const line=document.createElement('div')
+     line.className='row'
+     line.innerHTML='<button class="link">'+esc(word)+' → '+esc(sound)+'</button><button class="remove" aria-label="'+tr('Remove','ဖျက်ရန်')+'">'+icon('trash-2')+'</button>'
+     line.firstChild.onclick=()=>{el('word').value=word;el('sound').value=sound;el('sound').focus()}
+     line.lastChild.onclick=()=>{rules.splice(index,1);persist()}
+     el('rules').append(line)
+   })
+ }
+ function persist(){
+   save(key,rules)
+   save('soundsVersion-'+lang,Date.now())
+   el('ruleForm').reset()
+   refresh()
+   changed()
+ }
+ el('ruleForm').onsubmit=e=>{
+   e.preventDefault()
+   const word=el('word').value.trim().normalize()
+   const sound=el('sound').value.trim().normalize()
+   if(!word||!sound)return
+   rules=rules.filter(([key])=>key.toLowerCase()!==word.toLowerCase())
+   rules.unshift([word,sound])
+   persist()
+ }
+ refresh()
+})

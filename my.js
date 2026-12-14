@@ -1,38 +1,6 @@
 // Burmese speech generation for the offline worker. MyanmarTTS runs at 44,100 Hz.
 ;(() => {
   'use strict'
-  const digits = 'သုည တစ် နှစ် သုံး လေး ငါး ခြောက် ခုနစ် ရှစ် ကိုး'.split(' ')
-  const units = ['', 'ဆယ်', 'ရာ', 'ထောင်', 'သောင်း', 'သိန်း', 'သန်း']
-  const letters = 'အေ ဘီ စီ ဒီ အီး အက်ဖ် ဂျီ အိတ်ချ် အိုင် ဂျေ ကေ အယ်လ် အမ် အန် အို ပီ ကျူ အာ အက်စ် တီ ယူ ဗီ ဒဗလျူ အိတ်စ် ဝိုင် ဇက်'.split(' ')
-
-  function sayNumber(value) {
-    const [whole, fraction] = value.replace(/,/g,'').split('.')
-    const words = []
-    if (whole.length > units.length || whole.startsWith('0')) {
-      for (const ch of whole) words.push(digits[ch])
-    } else {
-      for (let i = 0; i < whole.length; ++i) {
-        if (whole[i] === '0') continue
-        const p = whole.length - 1 - i
-        words.push(digits[whole[i]] + (p === 1 && !whole.endsWith('0') ? 'ဆယ့်' : units[p]))
-      }
-    }
-    if (fraction) {
-      words.push('ဒဿမ')
-      for (const ch of fraction) words.push(digits[ch])
-    }
-    return ' ' + words.join(' ') + ' '
-  }
-
-  function normalize(text) {
-    return text.normalize('NFC')
-      .replace(/[၀-၉]/g, s => String(s.charCodeAt(0) - 0x1040))
-      .replace(/(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?/g, sayNumber)
-      .replace(/[a-zA-Z]+/g, word => ' ' + Array.from(word.toUpperCase(), c => letters[c.charCodeAt(0)-65]).join(' ') + ' ')
-      .replace(/%/g, ' ရာခိုင်နှုန်း ').replace(/ဎ/g, 'ဒ').replace(/…/g, '။')
-      .replace(/[^က-ဪါ-း္်ျ-ဿ၊-၏\n.,!?'":;-]+/g, ' ').trim()
-  }
-
   // Prefer punctuation and syllable boundaries if a sentence is long.
   function cut(text, limit) {
     for (const marks of ['၊,;:', ' ']) {
@@ -47,7 +15,7 @@
   }
   function split(text) {
     const parts = []
-    for (let sentence of normalize(text).match(/[^။.!?\n]+[။.!?]?/g) || []) {
+    for (let sentence of text.match(/[^။.!?\n]+[။.!?]?/g) || []) {
       sentence = sentence.trim()
       while (sentence.length) {
         const end = sentence.length > 90 ? cut(sentence, 90) : sentence.length
@@ -166,9 +134,17 @@
       ref = Float32Array.from(new Int16Array(wave, 44, 9 * 44100), n => n / 32768)
     }
     const session = await model('style')
-    const mag = spectrum(ref)
-    const result = await session.run({mag: f32(mag, [1, mag.length / 1025, 1025])})
-    style = result.style
+    // Use the same speaker vector across all sentences. With longer samples
+    // pool two windows so a single breath or loud word has less influence.
+    const count=ref.length>=11*44100?2:1
+    const pooled=new Float32Array(256)
+    for(let i=0;i<count;i++){
+      const window=ref.subarray(Math.floor(ref.length*i/count),Math.floor(ref.length*(i+1)/count))
+      const mag=spectrum(window)
+      const result=await session.run({mag:f32(mag,[1,mag.length/1025,1025])})
+      for(let k=0;k<pooled.length;k++)pooled[k]+=result.style.data[k]/count
+    }
+    style=f32(pooled,[1,256])
   }
 
   function gaussian(size) {
@@ -182,7 +158,7 @@
     return values
   }
 
-  async function synthesize(phrase) {
+  async function synthesize(phrase, speed=1) {
     if (!style) throw new Error('Select a voice before generating speech.')
     const tokens = [0]
     for (const ch of phrase.replace(/\s+/g, ' ').trim()) {
@@ -190,16 +166,25 @@
       if (id !== undefined) tokens.push(id, 0)
     }
     if (tokens.length < 3) throw new Error('Please enter Burmese text.')
-    const encoder = await model('encoder')
+    // Scale predicted phoneme durations before diffusion. Do not time-stretch
+    // finished speech, which can smear consonants and shift the speaker's timbre.
+    const encoder = await model('timing')
     const ids = new ort.Tensor('int32', Int32Array.from(tokens), [1, tokens.length])
-    const {cond} = await encoder.run({ids, style})
+    const pace = new Float32Array(tokens.length).fill(1 / speed)
+    if(tokens.length>35){
+      // A small amount of phrase-final lengthening, only before a real stop.
+      const rise=/[။!?.]$/.test(phrase)?.075:/[၊,;:]$/.test(phrase)?.04:0
+      for(let i=1;i<=14;i++)pace[tokens.length-i]*=1+rise*(15-i)/14
+    }
+    const timing=f32(pace,[1,1,tokens.length])
+    const {cond} = await encoder.run({ids, style, timing})
     const frames = cond.dims[2]
     // Denoising attention grows quadratically in the predicted frame count.
     // Re-encode on either side of a natural break for unusually slow speakers.
     if (frames > 1300 && phrase.length > 12) {
       const boundary = cut(phrase, Math.floor(phrase.length * .6))
-      const left = await synthesize(phrase.slice(0, boundary))
-      const right = await synthesize(phrase.slice(boundary))
+      const left = await synthesize(phrase.slice(0, boundary), speed)
+      const right = await synthesize(phrase.slice(boundary), speed)
       const pcm = new Float32Array(left.length + 4410 + right.length)
       pcm.set(left)
       pcm.set(right, left.length + 4410)
@@ -209,7 +194,7 @@
     const decoder = await model('decoder')
     const x = f32(gaussian(128 * frames), [1, 128, frames])
     const t = f32(new Float32Array(1), [1])
-    const steps = 8
+    const steps = 24
     for (let i = 0; i < steps; ++i) {
       t.data[0] = i / steps
       const {dx} = await decoder.run({cond, style, x, t})

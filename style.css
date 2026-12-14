@@ -275,3 +275,29 @@ html[lang=my] h1{font-size:30px}
  .styles button{padding:0 5px}
  html[lang=my] .styles button{font-size:12px}
 }
+
+.meta{flex-wrap:wrap;justify-content:flex-start}
+.stats{margin-left:auto}
+.action{display:flex;gap:10px}
+#testVoice{height:54px;flex:none;font-size:14px;font-weight:700;padding:0 15px;gap:7px}
+#testVoice .icon{width:16px;height:16px}
+#generate{flex:1}
+#content audio{display:block;width:100%}
+#ruleForm{display:grid;gap:14px}
+#unknown{display:flex;gap:7px;flex-wrap:wrap}
+#unknown p{width:100%}
+#rules .row{justify-content:space-between}
+#rules .link,.spoken,#unknown button{overflow-wrap:anywhere;white-space:pre-wrap;text-align:left}
+.spoken{background:var(--field);color:var(--text);line-height:2;padding:12px 14px;border-radius:10px;max-height:22vh;overflow:auto}
+#unknown button{height:auto;min-height:34px}
+@media(max-width:1150px){#generate kbd{display:none}}
+@media(max-width:540px){
+ #generate,#testVoice{padding:0 10px;letter-spacing:0}
+ #testVoice{font-size:13px}
+ #generate{font-size:14px}
+ .stats{justify-content:flex-end}
+ #content input.field{font-size:16px}
+}
+@media(max-width:370px){#testVoice .icon,#generate .icon{display:none}}
+
+#reviewCount{border-radius:12px;background:var(--mint);color:#08271f;font-size:12px;font-weight:800;padding:1px 6px}
