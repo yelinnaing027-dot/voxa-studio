@@ -21,7 +21,7 @@ Serve the repository root with GitHub Pages using main and /(root), or run `pyth
 
 ## Credits
 
-- [MyanmarTTS](https://huggingface.co/freococo/MyanmarTTS) by freococo, converted to ONNX with the published reference sample. [Weights and Vocos notices](models/my/LICENSE.txt).
+- [MyanmarTTS](https://huggingface.co/freococo/MyanmarTTS) by freococo, converted to generic ONNX graphs. Voice features are computed on the device at runtime. [Weights and Vocos notices](models/my/LICENSE.txt).
 - [OpenVoice V2 ONNX](https://huggingface.co/Hinotsuba/OpenVoice-ONNX-v2) by MyShell.ai and contributors, exported by Hinotsuba. [MIT license](models/openvoice/LICENSE).
 - [Piper voice models and pronunciation tools](vendor/poly/NOTICE.md) and [audio export libraries](vendor/encode/NOTICE.txt).
 - ONNX Runtime Web 1.24.3 [MIT license](vendor/onnxruntime-LICENSE).
