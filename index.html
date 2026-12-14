@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d0f14">
+<title>Voxa — Voice Studio</title>
+<link rel="icon" href="./mark.svg">
+<link rel="preload" href="./fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="./fonts/notosansmyanmar.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="icons.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap topinner">
+  <a href="#studio" class="brand"><img src="./mark.svg" width="37" height="37" alt="">Voxa</a>
+  <nav>
+    <a href="#studio" class="active"><i data-icon="audio-lines"></i><span data-en="Studio" data-my="စတူဒီယို"></span></a>
+    <a href="#voices"><i data-icon="mic"></i><span data-en="My Voices" data-my="ကိုယ်ပိုင်အသံ"></span></a>
+    <a href="#history"><i data-icon="history"></i><span data-en="History" data-my="မှတ်တမ်း"></span></a>
+  </nav>
+  <div class="utilities">
+    <button id="locale"><i data-icon="languages"></i><span id="localeLabel">မြန်မာ</span></button>
+    <span class="separator"></span>
+    <button id="theme" title="Switch theme" aria-label="Switch theme"><i data-icon="sun"></i></button>
+    <button id="help" title="Help" aria-label="Help"><i data-icon="circle-help"></i></button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <canvas id="art" aria-hidden="true"></canvas>
+    <h1 id="pageTitle">Text to Speech</h1>
+  </div>
+  <section id="studio">
+    <div class="grid">
+      <section class="card script">
+        <div class="toolbar">
+          <h2><i data-icon="file-text"></i><span data-en="Script" data-my="ဖတ်မည့်စာ"></span></h2>
+          <div class="tools">
+            <button id="import"><i data-icon="upload"></i><span data-en="Import text" data-my="စာဖိုင်ထည့်ရန်"></span></button>
+            <input type="file" accept=".txt,.md,text/plain" hidden id="txt">
+            <span class="separator"></span>
+            <button id="clear" title="Clear script" aria-label="Clear script"><i data-icon="trash-2"></i></button>
+            <button id="expand" title="Expand script" aria-label="Expand script"><i data-icon="maximize-2"></i></button>
+          </div>
+        </div>
+        <textarea autocomplete="off" spellcheck="false" aria-label="Script" id="script" maxlength="120000"></textarea>
+        <div class="meta">
+          <div class="dropdown">
+            <button id="addpause" class="outline small"><i data-icon="circle-pause"></i><span data-en="Add pause" data-my="ခဏနားရန်"></span><i data-icon="chevron-down"></i></button>
+            <div class="menu up" id="pauses" hidden></div>
+          </div>
+          <div class="stats"><span id="chars"></span><span class="dot"></span><i data-icon="clock"></i><span id="estimate"></span></div>
+        </div>
+        <div class="action"><button class="primary" id="generate">
+          <i data-icon="audio-lines"></i><span data-en="Generate speech" data-my="အသံဖန်တီးမယ်"></span><kbd id="shortcut">Ctrl ↵</kbd></button>
+          <div id="progress" hidden><div id="progressbar"></div><span id="progressText" aria-live="polite"></span><button id="cancel"><i data-icon="x"></i><span data-en="Cancel" data-my="ရပ်ရန်"></span></button></div>
+        </div>
+      </section>
+      <section class="card settings">
+        <div class="toolbar">
+          <h2><i data-icon="sliders-horizontal"></i><span data-en="Voice settings" data-my="အသံချိန်ညှိရန်"></span></h2>
+          <button id="reset" aria-label="Reset voice settings" title="Reset voice settings"><i data-icon="rotate-ccw"></i></button>
+        </div>
+        <div class="controls">
+          <div class="group">
+            <div class="label"><span data-en="Voice" data-my="အသံ"></span><button class="clone link"><i data-icon="plus"></i><span data-en="Clone voice" data-my="ကိုယ့်အသံထည့်ရန်"></span></button></div>
+            <div class="dropdown">
+              <div class="field voicefield"><button id="voice" aria-label="Choose voice"></button><button id="listen" aria-label="Play voice sample" title="Play voice sample"><i data-icon="play"></i></button></div>
+              <div class="menu" hidden id="voicesMenu"></div>
+            </div>
+          </div>
+          <div class="group">
+            <div class="label"><span data-en="Language" data-my="ဘာသာစကား"></span></div>
+            <div class="dropdown"><button class="field" id="lang" aria-label="Language"></button><div class="menu" hidden id="langMenu"></div></div>
+          </div>
+          <div class="group">
+            <div class="label"><span data-en="Speaking style" data-my="ပြောဟန်"></span></div>
+            <div class="styles" id="styles">
+             <button data-style="natural" class="selected"><i data-icon="audio-lines"></i><span data-en="Natural" data-my="ပုံမှန်"></span></button>
+             <button data-style="calm"><i data-icon="leaf"></i><span data-en="Calm" data-my="အေးဆေး"></span></button>
+             <button data-style="lively"><i data-icon="zap"></i><span data-en="Lively" data-my="တက်ကြွ"></span></button>
+            </div>
+          </div>
+          <div class="range"><div class="label"><label for="speed" data-en="Speed" data-my="အမြန်နှုန်း"></label><output for="speed" id="speedOut"></output></div><input type="range" id="speed" min="0.65" max="1.35" value="1" step=".05"></div>
+          <div class="range"><div class="label"><label for="pitch" data-en="Pitch" data-my="အနိမ့်အမြင့်"></label><output for="pitch" id="pitchOut"></output></div><input type="range" id="pitch" min="-6" max="6" value="0" step="0.5"></div>
+        </div>
+      </section>
+    </div>
+    <section class="card player">
+      <audio id="track" preload="metadata"></audio>
+      <div class="playback">
+        <button id="play" class="round" aria-label="Play" title="Play"><i data-icon="play"></i></button>
+        <span id="elapsed">0:00</span>
+        <div id="wavearea">
+          <canvas id="wave" aria-hidden="true"></canvas>
+          <input aria-label="Seek" id="seek" type="range" min="0" step=".01" value="0" max="1">
+        </div>
+        <span id="duration">0:00</span>
+        <button id="volume" aria-label="Mute" title="Mute"><i data-icon="volume-2"></i></button>
+      </div>
+      <div class="exports">
+        <span class="separator"></span>
+        <div class="dropdown">
+          <button id="format" class="outline"><span id="formatLabel">MP3</span><i data-icon="chevron-down"></i></button>
+          <div class="menu up" id="formats" hidden></div>
+        </div>
+        <a class="outline" id="download" download><i data-icon="download"></i><span data-en="Download" data-my="ဒေါင်းလုဒ်"></span></a>
+      </div>
+    </section>
+    <div id="trackname" hidden></div>
+  </section>
+  <section id="voices" hidden><div class="sectionbar"><h2 data-en="Your personal voices" data-my="ကိုယ်ပိုင်အသံများ"></h2><button class="primary clone"><i data-icon="plus"></i><span data-en="Clone voice" data-my="ကိုယ့်အသံထည့်ရန်"></span></button></div><div id="voicesList"></div></section>
+  <section id="history" hidden><div id="historyList"></div></section>
+</main>
+<dialog id="modal"><div class="dialogHeader"><h2 id="modalTitle"></h2><button id="close" title="Close" aria-label="Close"><i data-icon="x"></i></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

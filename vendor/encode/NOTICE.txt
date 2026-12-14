@@ -1,0 +1,37 @@
+Voxa audio export libraries
+
+SoundTouch JS 2.1.1, @soundtouchjs/core and @soundtouchjs/interpolation-strategy-lanczos
+Copyright (c) Olli Parviainen, Ryan Berdeen, Jakub Fiala, Steve "Cutter" Blades.
+Distributed under the Mozilla Public License 2.0, included in MPL-2.0.txt.
+Source packages:
+https://registry.npmjs.org/@soundtouchjs/core/-/core-2.1.1.tgz
+https://registry.npmjs.org/@soundtouchjs/interpolation-strategy-lanczos/-/interpolation-strategy-lanczos-2.1.1.tgz
+
+wasm-media-encoders 0.7.0, copyright (c) 2020-2024 arseneyr.
+MIT license in MIT.txt.
+Source: https://github.com/arseneyr/wasm-media-encoders/tree/v0.7.0
+
+dsp.js bundles the two unmodified JS packages above via esbuild 0.25.0.
+To rebuild, use the following entry module with these versions installed:
+
+  export { SoundTouch } from '@soundtouchjs/core'
+  export { createEncoder } from 'wasm-media-encoders/esnext'
+
+  esbuild entry.js --bundle --format=iife --global-name=VoxaDSP --platform=browser --target=es2020 --outfile=dsp.js
+
+mp3.wasm is the replaceable WebAssembly version of LAME 3.100 provided by
+wasm-media-encoders 0.7.0. Voxa uses the LAME MP3 encoder by the LAME Project,
+https://lame.sourceforge.io/ (also www.mp3dev.org). License terms are in
+LGPL-2.txt and LGPL-2.1.txt. The library can be rebuilt and replaced independently
+of Voxa. See the accompanying mp3-source.tar.gz archive for the corresponding
+source and build files. Upstream LAME source snapshot:
+https://github.com/arseneyr/lame/tree/98db548e8e851defbba3184125ce10725355c332
+
+The source archive contains the MP3-specific build inputs from v0.7.0 plus
+the complete LAME submodule. Use the Emscripten and Node versions in its README.
+With Emscripten under /emsdk and yarn installed, run yarn install, then build
+only the MP3 target from the extracted folder:
+
+  make emcc_flags="-Oz -flto" emcc_linker_flags="-Oz -flto -Wl,--strip-all" wasm/mp3.wasm
+
+Copy the resulting wasm/mp3.wasm over vendor/encode/mp3.wasm.
